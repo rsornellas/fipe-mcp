@@ -3,7 +3,7 @@
 Servidor [MCP](https://modelcontextprotocol.io) para consultar a tabela FIPE de **carros, motos e caminhões**
 direto do seu assistente de IA (Claude Code, Claude Desktop, Cursor, VS Code…).
 
-- Funciona **offline**: a tabela inteira vem no pacote, sem token e sem limite de requisições.
+- Funciona **offline**: a tabela inteira vem no repositório, sem token e sem limite de requisições.
 - Preços do mês de referência **dezembro de 2026** (cerca de 51 mil anos-modelo, 11 mil modelos, 242 marcas).
 - Não faz consulta por placa.
 
@@ -13,16 +13,27 @@ direto do seu assistente de IA (Claude Code, Claude Desktop, Cursor, VS Code…)
 
 ## Instalação
 
-Requer Node.js 20 ou superior.
+Requer Node.js 20 ou superior. O projeto roda localmente, a partir do clone (não há pacote no npm).
 
-> **Ainda não publicado no npm.** Os comandos com `npx -y fipe-mcp` abaixo passam a funcionar quando o pacote
-> for publicado. Até lá, clone o repositório e siga [Desenvolvimento](#desenvolvimento) para rodar localmente.
+```bash
+git clone https://github.com/rsornellas/fipe-mcp
+cd fipe-mcp
+npm install
+npm run build
+```
+
+Isso gera `dist/index.js`. Nas configurações abaixo, troque `/caminho/para/fipe-mcp` pelo caminho absoluto
+da pasta clonada (rode `pwd` dentro dela para ver).
 
 ### Claude Code
 
+Dentro da pasta clonada:
+
 ```bash
-claude mcp add fipe -- npx -y fipe-mcp
+claude mcp add fipe -- node "$PWD/dist/index.js"
 ```
+
+Abra uma sessão nova do `claude` e confira com `/mcp`.
 
 ### Claude Desktop
 
@@ -31,19 +42,19 @@ Em `claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "fipe": { "command": "npx", "args": ["-y", "fipe-mcp"] }
+    "fipe": { "command": "node", "args": ["/caminho/para/fipe-mcp/dist/index.js"] }
   }
 }
 ```
 
 ### Cursor
 
-Em `~/.cursor/mcp.json` (global) ou `.cursor/mcp.json` (projeto):
+Em `~/.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "fipe": { "command": "npx", "args": ["-y", "fipe-mcp"] }
+    "fipe": { "command": "node", "args": ["/caminho/para/fipe-mcp/dist/index.js"] }
   }
 }
 ```
@@ -55,9 +66,17 @@ Em `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "fipe": { "type": "stdio", "command": "npx", "args": ["-y", "fipe-mcp"] }
+    "fipe": { "type": "stdio", "command": "node", "args": ["/caminho/para/fipe-mcp/dist/index.js"] }
   }
 }
+```
+
+### Testar sem assistente
+
+O MCP Inspector abre uma página no navegador para chamar as tools manualmente:
+
+```bash
+npx @modelcontextprotocol/inspector node dist/index.js
 ```
 
 ## Exemplos de perguntas
@@ -97,14 +116,7 @@ npm run typecheck
 npm run build     # gera dist/
 ```
 
-Para testar o servidor local no Claude Code:
-
-```bash
-npm run build
-claude mcp add fipe-local -- node "$PWD/dist/index.js"
-```
-
-Ou com o MCP Inspector: `npx @modelcontextprotocol/inspector node dist/index.js`.
+Depois de mudar o código, rode `npm run build` e reinicie o assistente.
 
 Estrutura:
 
