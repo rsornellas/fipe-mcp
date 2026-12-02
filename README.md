@@ -11,7 +11,24 @@ direto do seu assistente de IA (Claude Code, Claude Desktop, Cursor, VS Code…)
 > Os dados não são oficiais e são fornecidos sem garantia. Para decisões de compra e venda, confira
 > na fonte oficial da FIPE.
 
-## Instalação
+## Instalar usando o Claude
+
+Abra o Claude Code em qualquer pasta e cole este prompt. Ele clona, compila, testa e registra o MCP sozinho:
+
+```text
+Instale o servidor MCP fipe-mcp para mim:
+
+1. Confira se o Node.js 20 ou superior está instalado (node -v). Se não estiver, pare e me diga como instalar.
+2. Clone https://github.com/rsornellas/fipe-mcp em ~/fipe-mcp (se a pasta já existir, rode git pull nela).
+3. Dentro de ~/fipe-mcp, rode npm install, npm test e npm run build. Se os testes falharem, pare e me mostre o erro.
+4. Registre o servidor para todos os meus projetos com:
+   claude mcp add fipe --scope user -- node <caminho absoluto de ~/fipe-mcp>/dist/index.js
+   (se já existir um servidor chamado fipe, remova antes com claude mcp remove fipe --scope user)
+5. Rode claude mcp list e confirme que o fipe aparece como conectado.
+6. Me diga para reiniciar o Claude Code e sugira uma pergunta de teste, como "qual o preço FIPE do Civic EXL 2020?".
+```
+
+## Instalação manual
 
 Requer Node.js 20 ou superior. O projeto roda localmente, a partir do clone (não há pacote no npm).
 
